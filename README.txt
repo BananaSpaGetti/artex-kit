@@ -1,32 +1,32 @@
-﻿ARTEX: AI ช่วยหาช่องโหว่เว็บของตัวเอง
+﻿ARTEX: an AI that looks for security weaknesses in your own website
 
-ทำงานยังไง
-- โปรแกรมรันบนเครื่องคุณ และยิงทดสอบจากเน็ตของคุณ
-- ส่วนที่คิด (AI) อยู่ที่เครื่องเจ้าของ key
+How it works
+- The program runs on your PC and tests from your connection.
+- The thinking part (the AI model) runs on the key owner's PC.
 
-ต้องมี
-- Windows 10/11 กับ Docker Desktop
-- ที่ว่างประมาณ 25 GB
-- AI key ที่ได้จากบอทใน Discord
+You need
+- Windows 10/11 and Docker Desktop
+- About 25 GB of free disk space
+- An AI key from the person who gave you this kit
 
-วิธีใช้
-1. แตก zip แล้วดับเบิลคลิก 1-start.cmd
-   ครั้งแรกใช้เวลา 15-40 นาที จากนั้นตั้งรหัสผ่านของตัวเอง แล้ววาง key
-2. ดับเบิลคลิก 2-test.cmd แล้วใส่ลิงก์เว็บ
-   ลองครั้งแรก: กด Enter เปล่า จะเทสร้านจำลองในเครื่องคุณเอง
-3. ดูผลที่ http://127.0.0.1:8787 (ชื่อผู้ใช้ ARTEX)
-4. เลิกใช้: 3-stop.cmd
-   เปลี่ยน key: 4-key.cmd
+How to use it
+1. Unzip, then double-click 1-start.cmd
+   The first run takes 15-40 minutes. Then choose your own password and paste the key.
+2. Double-click 2-test.cmd and enter the link of the site.
+   First try: just press Enter to test a practice shop on your own PC.
+3. See the results at http://127.0.0.1:8787 (user name ARTEX)
+4. To stop: 3-stop.cmd
+   To change the key: 4-key.cmd
 
-ควรรู้ก่อนใช้
-- เทสได้เฉพาะเว็บของตัวเอง หรือเว็บที่เจ้าของอนุญาตเป็นลายลักษณ์อักษร เจาะเว็บคนอื่นผิดกฎหมาย และเลขเน็ตที่เห็นคือของคุณ
-- ข้อความที่ AI อ่าน รวมถึงชื่อเว็บ หน้าเว็บ และรหัสที่เจอระหว่างเทส จะถูกส่งไปและเก็บไว้ที่เครื่องเจ้าของ key
-- ใช้บัญชีทดสอบ ไม่ใช้รหัสจริง
-- ขอบเขตการเทสนับทั้งชื่อเว็บ: ทุกพอร์ต และโดเมนย่อยของชื่อนั้น
-- บางขั้นตอนจะรอให้กดอนุมัติในหน้าเว็บ อ่านก่อนกดทุกครั้ง
-- เทสเว็บในวงแลนบ้านไม่ได้ ได้เฉพาะเว็บที่เปิดจากเน็ต กับร้านจำลอง
-- ถ้าเครื่องเจ้าของ key ปิดอยู่ AI จะไม่ตอบ
-- ถ้าพอร์ต 8787 ชนกับโปรแกรมอื่น: สร้างไฟล์ port.txt ในโฟลเดอร์นี้ ใส่เลขอื่น เช่น 8790
-- ลบออก: เปิด PowerShell ในโฟลเดอร์นี้ สั่ง docker compose down -v --rmi all แล้วลบโฟลเดอร์นี้ทิ้ง (cache การสร้างของ Docker อาจเหลืออยู่)
+Before you use it
+- Only test your own site, or one whose owner has given you written permission. Attacking other people's sites is illegal, and the IP address they see is yours.
+- Everything the AI reads is sent to the key owner's PC and stored there, including site names, pages and any passwords found during a test.
+- Use test accounts, not real passwords.
+- The scope of a test is the whole host name: every port and all its subdomains.
+- The web page may list approvals as "pending". You do not have to click them: after 5 minutes that one command is skipped and the test goes on. Approve only addresses that belong to your own site.
+- Sites on your home network cannot be tested, only sites that are open on the internet, and the practice shop.
+- If the key owner's PC is off, the AI does not answer.
+- If another program uses port 8787: create port.txt in this folder with another number, for example 8790.
+- To uninstall: open PowerShell in this folder, run docker compose down -v --rmi all, then delete this folder. Docker's build cache may remain.
 
-ที่มา: ARTEX v0.7.2 ของ BaaRai (AGPL-3.0) โค้ดเต็มอยู่ในโฟลเดอร์ source
+Source: ARTEX v0.7.2 by BaaRai (AGPL-3.0). The full source code is in the source folder.
