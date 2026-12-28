@@ -1,31 +1,31 @@
 # ARTEX kit
 
-AI ช่วยหาช่องโหว่ในเว็บของตัวเอง โปรแกรมรันและยิงทดสอบจากเครื่องคุณ ส่วนที่คิด (AI) อยู่ที่เครื่องเจ้าของ key
+An AI that looks for security weaknesses in your own website. The program runs on your PC and tests from your connection. The thinking part (the AI model) runs on the key owner's PC.
 
-**[โหลด artex-kit.zip](https://github.com/BananaSpaGetti/artex-kit/releases/latest/download/artex-kit.zip)**
+**[Download artex-kit.zip](https://github.com/BananaSpaGetti/artex-kit/releases/latest/download/artex-kit.zip)**
 
-## ต้องมี
+## You need
 
-- Windows 10/11 กับ [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- ที่ว่างประมาณ 25 GB
-- AI key จากเจ้าของชุด (ไม่มี key ใช้ไม่ได้)
+- Windows 10/11 and [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- About 25 GB of free disk space
+- An AI key from the person who gave you this kit (it does not work without one)
 
-## วิธีใช้
+## How to use it
 
-1. แตก zip แล้วดับเบิลคลิก `1-start.cmd` ครั้งแรกใช้เวลา 15-40 นาที จากนั้นตั้งรหัสผ่านของตัวเอง แล้ววาง key
-2. ดับเบิลคลิก `2-test.cmd` ครั้งแรกกด Enter เปล่า เพื่อลองกับร้านจำลองในเครื่องคุณเอง
-3. ดูผลที่ http://127.0.0.1:8787 (ชื่อผู้ใช้ `ARTEX`)
-4. เลิกใช้: `3-stop.cmd` เปลี่ยน key: `4-key.cmd`
+1. Unzip, then double-click `1-start.cmd`. The first run takes 15-40 minutes. Then choose your own password and paste the key.
+2. Double-click `2-test.cmd`. The first time, just press Enter to try it on a practice shop on your own PC.
+3. See the results at http://127.0.0.1:8787 (user name `ARTEX`).
+4. To stop: `3-stop.cmd`. To change the key: `4-key.cmd`.
 
-ถ้า Windows เตือนตอนเปิดไฟล์ `.cmd` เปิดอ่านด้วย Notepad ก่อนได้ ทุกไฟล์เป็นตัวหนังสือธรรมดา
+If Windows warns you about a `.cmd` file, open it in Notepad first. They are all plain text.
 
-## ควรรู้ก่อนใช้
+## Before you use it
 
-- **เทสได้เฉพาะเว็บของตัวเอง หรือเว็บที่เจ้าของอนุญาตเป็นลายลักษณ์อักษร** เจาะเว็บคนอื่นผิดกฎหมาย และเลขเน็ตที่เห็นคือของคุณ
-- ข้อความที่ AI อ่าน รวมถึงชื่อเว็บ หน้าเว็บ และรหัสที่เจอระหว่างเทส จะถูกส่งไปและเก็บไว้ที่เครื่องเจ้าของ key ให้ใช้บัญชีทดสอบ ไม่ใช้รหัสจริง
-- รอบเดียวอาจเจอไม่ครบ ไม่เจอไม่ได้แปลว่าปลอดภัย
-- รายละเอียดอื่นและวิธีลบออก อยู่ใน `README.txt`
+- **Only test your own site, or one whose owner has given you written permission.** Attacking other people's sites is illegal, and the IP address they see is yours.
+- Everything the AI reads is sent to the key owner's PC and stored there, including site names, pages and any passwords found during a test. Use test accounts, not real passwords.
+- One run may not find everything. No findings does not mean the site is safe.
+- `README.txt` has more details and how to uninstall.
 
-## ที่มา
+## Source
 
-[ARTEX v0.7.2 ของ BaaRai](https://github.com/BaaRai/ARTEX) สัญญาอนุญาต AGPL-3.0 โค้ดเต็มอยู่ใน `source/` ไม่ได้แก้โค้ด ปรับแค่ค่าตั้ง 2 ตัวใน `box/docker-compose.override.yml`
+[ARTEX v0.7.2 by BaaRai](https://github.com/BaaRai/ARTEX), licensed under AGPL-3.0. The full source is in `source/`. The code is unchanged; only 2 settings are adjusted, in `box/docker-compose.override.yml`.
