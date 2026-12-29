@@ -4,6 +4,11 @@ An AI that looks for security weaknesses in your own website. The program runs o
 
 **[Download artex-kit.zip](https://github.com/BananaSpaGetti/artex-kit/releases/latest/download/artex-kit.zip)**
 
+## Versions
+
+- **Released (v2):** the download link above. It works only with an AI key from the person who gave you this kit.
+- **Test version:** the [`own-ai-key-test`](https://github.com/BananaSpaGetti/artex-kit/tree/own-ai-key-test) branch. It lets you use your own AI key or an AI on your own PC. It is still being tested, so some things may not work yet.
+
 ## You need
 
 - Windows 10/11 and [Docker Desktop](https://www.docker.com/products/docker-desktop/)
