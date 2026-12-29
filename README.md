@@ -37,6 +37,33 @@ The checks a link goes through before a test can start:
 
 ![Code: artex.ps1 checks the link and asks you to type YES](assets/code.png)
 
+<details>
+<summary>Show the code to copy</summary>
+
+Lines 155 to 171 of [`artex.ps1`](artex.ps1):
+
+```powershell
+} else {
+  if ($url -notmatch '^https?://') { $url = "https://$url" }
+  $u = $null
+  if (-not [Uri]::TryCreate($url, [UriKind]::Absolute, [ref]$u)) { throw 'This link is not valid' }
+  if ($u.UserInfo) { throw 'Do not put a password in the link: it would be sent to the key owner.' }
+  $h = $u.IdnHost
+  if ($u.HostNameType -eq 'IPv4') {
+    if ($h -match '^(0|10|127)\.|^192\.168\.|^169\.254\.|^172\.(1[6-9]|2\d|3[01])\.|^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|^(22[4-9]|2[3-5]\d)\.') { throw 'Machines on a local network cannot be tested, only sites that are open on the internet.' }
+  } elseif ($u.HostNameType -ne 'Dns' -or $h -notmatch '\.' -or $h -match '\.(local|localhost|internal|lan|test)$') { throw 'Only sites that are open on the internet can be tested, for example https://example.com' }
+  $b = New-Object UriBuilder $u
+  $b.Host = $h
+  $b.Fragment = ''
+  $url = $b.Uri.AbsoluteUri
+  Write-Host "Scope: $h, every port, and all its subdomains"
+  $yes = Read-Line "Is $url your own site, or do you have the owner's written permission? Type YES to confirm"
+  if ($yes -cne 'YES') { throw 'Cancelled. Nothing was tested.' }
+}
+```
+
+</details>
+
 ## Before you use it
 
 - **Only test your own site, or one whose owner has given you written permission.** Attacking other people's sites is illegal, and the IP address they see is yours.
