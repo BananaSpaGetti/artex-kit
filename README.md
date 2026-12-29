@@ -19,6 +19,24 @@ An AI that looks for security weaknesses in your own website. The program runs o
 
 If Windows warns you about a `.cmd` file, open it in Notepad first. They are all plain text.
 
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.png">
+  <img alt="Architecture: the start files control the ARTEX engine on your PC, which has a results page and a practice shop; the AI model and your website are on the internet" src="assets/architecture-light.png">
+</picture>
+
+What happens in a test:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-dark.png">
+  <img alt="Workflow: start, give a link, type YES, test for at most one hour, see the results" src="assets/workflow-light.png">
+</picture>
+
+The checks a link goes through before a test can start:
+
+![Code: artex.ps1 checks the link and asks you to type YES](assets/code.png)
+
 ## Before you use it
 
 - **Only test your own site, or one whose owner has given you written permission.** Attacking other people's sites is illegal, and the IP address they see is yours.
